@@ -27,7 +27,9 @@ shows the email address instead.
 ## Search engines
 
 - Titles, descriptions and structured data: `src/data/seo.ts`. Keep it to things the page also says.
-- `/sitemap.xml` is generated from the files in `src/pages`. `public/robots.txt` points to it.
+- `/sitemap.xml` is an index. It points to `/sitemap-pages.xml` (built from the files in `src/pages`), `/sitemap-subdomains.xml`,
+  and the sitemaps the blog and other subdomains publish themselves.
+- To add a subdomain, edit `src/data/network.ts`. `/robots.txt` lists the index and the two feeds.
 - `public/8c7f44e48d3e49b7905b759c218c70b3.txt` proves ownership to IndexNow (Bing, Yandex and others). It is public by design.
 - `public/og.png` (1200x630) is the picture shown when a link is shared.
 
