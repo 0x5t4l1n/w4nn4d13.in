@@ -1,0 +1,30 @@
+---
+import type { LayerId } from '../data/site';
+interface Props { id: LayerId; tone?: 'white' | 'steel' | 'ink' }
+const { id, tone = 'white' } = Astro.props;
+// The top face is drawn flat on a 100 by 100 square, then projected by this matrix.
+const project = 'matrix(2 .75 -2 .75 200 0)';
+---
+<svg class:list={['slab', `slab--${tone}`]} viewBox="0 0 400 176" width="400" height="176" aria-hidden="true" focusable="false">
+  <polygon class="slab-left" points="0,75 200,150 200,176 0,101" />
+  <polygon class="slab-right" points="400,75 200,150 200,176 400,101" />
+  <g transform={project}>
+    <rect class="slab-top" width="100" height="100" />
+    <g class="slab-line">
+      {id === 'interface' && <path d="M14 26 32 78 50 42 68 78 86 26" stroke-width="9" />}
+      {id === 'parser' && <path d="M12 60H88V84H12ZM31 60V84M50 60V84M69 60V84M12 38H60" />}
+      {id === 'login' && <path d="M66 50A16 16 0 1 0 34 50 16 16 0 0 0 44 65L40 88H60L56 65A16 16 0 0 0 66 50Z" />}
+      {id === 'files' && <path d="M22 24V82M22 40H46M22 61H46M22 82H46M56 40H84M56 61H84M56 82H84" />}
+      {id === 'shell' && <path d="M22 34 50 58 22 82M58 84H86" stroke-width="7" />}
+      {id === 'device' && <path d="M30 30H70V70H30ZM40 30V14M60 30V14M40 70V86M60 70V86M30 40H14M30 60H14M70 40H86M70 60H86" />}
+    </g>
+    <g class="slab-fault">
+      {id === 'interface' && <path d="M59 60 68 78 77 52" fill="none" stroke-width="9" />}
+      {id === 'parser' && <rect x="69" y="60" width="19" height="24" />}
+      {id === 'login' && <rect x="40" y="72" width="20" height="16" />}
+      {id === 'files' && <path d="M56 82H84" fill="none" stroke-width="7" />}
+      {id === 'shell' && <path d="M58 84H86" fill="none" stroke-width="7" />}
+      {id === 'device' && <rect x="38" y="38" width="24" height="24" />}
+    </g>
+  </g>
+</svg>

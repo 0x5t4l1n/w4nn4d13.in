@@ -1,0 +1,41 @@
+# w4nn4d13.in
+
+Landing page and `/support` for w4nn4d13. Astro, GSAP, Lenis, no framework runtime.
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static files in dist/
+```
+
+## Where things are
+
+| File | Holds |
+|---|---|
+| `src/data/site.ts` | Emails, links, Clarity ID, and every project and CVE shown |
+| `src/scripts/stack.ts` | The pinned scroll animation |
+| `src/scripts/contact-form.ts` | Validation and `deliver()`, the one function that sends |
+| `DESIGN.md` | Design direction and the reason for each choice |
+
+## Contact form
+
+`deliver()` posts to Web3Forms, which emails the message to the inbox the access key was made for.
+The key is `formKey` in `src/data/site.ts`. It is public by design and ends up in the page.
+To change the inbox, make a new key at web3forms.com. If sending fails, the form keeps the text and
+shows the email address instead.
+
+## Search engines
+
+- Titles, descriptions and structured data: `src/data/seo.ts`. Keep it to things the page also says.
+- `/sitemap.xml` is generated from the files in `src/pages`. `public/robots.txt` points to it.
+- `public/og.png` (1200x630) is the picture shown when a link is shared.
+
+## Analytics
+
+Microsoft Clarity loads from `src/layouts/Base.astro` on every host except localhost.
+Never put a Clarity Data Export API token in this project: everything here is public once built.
+
+## Deploy
+
+Pushing to `main` builds the site and publishes it to GitHub Pages at https://w4nn4d13.in/
+(`.github/workflows/deploy.yml`). The custom domain is set in the repository's Pages settings.

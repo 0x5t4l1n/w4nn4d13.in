@@ -1,0 +1,31 @@
+---
+import Slab from './Slab.astro';
+import { LAYERS } from '../data/site';
+const tones = ['white', 'ink', 'steel', 'white', 'ink', 'steel'] as const;
+---
+<section class="stack" id="stack" aria-labelledby="stack-title">
+  <div class="stack-stage" data-stack>
+    <div class="stack-copy">
+      <h2 id="stack-title">Six layers, six bugs</h2>
+      <div class="stack-captions">
+        <p class="stack-open">Software looks solid until you separate it. Each layer here carries a vulnerability I found and reported.</p>
+        <p class="stack-shut" aria-hidden="true">Closed up again, all six are hidden from the outside. The write-ups show where they were.</p>
+      </div>
+    </div>
+    <ol class="stack-layers">
+      {LAYERS.map((layer, i) => (
+        <li style={`z-index:${LAYERS.length - i}`}>
+          <div class="stack-slab"><Slab id={layer.id} tone={tones[i]} /></div>
+          <a class="stack-label" href={layer.href}>
+            <span class="stack-leader" aria-hidden="true"></span>
+            <span class="stack-text">
+              <strong>{layer.name}</strong>
+              <span class="stack-cve">{layer.cve}</span>
+              <span class="stack-bug">{layer.bug}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

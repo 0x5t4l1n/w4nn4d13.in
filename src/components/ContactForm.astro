@@ -1,0 +1,49 @@
+---
+import { SITE, SUBJECTS, HINTS, type Subject } from '../data/site';
+interface Props { subject?: Subject }
+const { subject = 'General' } = Astro.props;
+---
+<form
+  class="form"
+  data-contact-form
+  data-email={SITE.email}
+  data-clarity-mask="true"
+  action={SITE.formEndpoint}
+  method="post"
+>
+  <input type="hidden" name="access_key" value={SITE.formKey} />
+  <div class="field">
+    <label for="cf-name">Name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-error" />
+    <p class="field-error" id="cf-name-error" hidden></p>
+  </div>
+  <div class="field">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="cf-email-error" />
+    <p class="field-error" id="cf-email-error" hidden></p>
+  </div>
+  <div class="field field--wide">
+    <label for="cf-subject">Subject</label>
+    <select id="cf-subject" name="subject" required>
+      {SUBJECTS.map((s) => <option value={s} selected={s === subject}>{s}</option>)}
+    </select>
+  </div>
+  <div class="field field--wide">
+    <label for="cf-message">Message</label>
+    <p class="field-hint" id="cf-message-hint" hidden={subject !== 'Content Removal'}>{HINTS[subject]}</p>
+    <textarea data-lenis-prevent id="cf-message" name="message" rows="7" minlength="10" maxlength="5000" required aria-describedby="cf-message-hint cf-message-error"></textarea>
+    <p class="field-error" id="cf-message-error" hidden></p>
+  </div>
+  <div class="form-trap" aria-hidden="true">
+    <label for="cf-website">Leave this field empty</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form-end field--wide">
+    <p class="field-hint">For vulnerability details, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.</p>
+    <button class="button" type="submit">Send message</button>
+    <p class="form-status" role="status" data-status></p>
+  </div>
+</form>
+<script>
+  import '../scripts/contact-form';
+</script>

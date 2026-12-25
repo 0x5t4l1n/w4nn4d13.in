@@ -1,0 +1,8 @@
+---
+import { SITE } from '../data/site';
+---
+<address class="emails">
+  <a class="emails-main" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  <a href={`mailto:${SITE.devEmail}`}>{SITE.devEmail}</a>
+  <small>{SITE.replyNote}</small>
+</address>
