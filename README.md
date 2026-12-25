@@ -28,6 +28,7 @@ shows the email address instead.
 
 - Titles, descriptions and structured data: `src/data/seo.ts`. Keep it to things the page also says.
 - `/sitemap.xml` is generated from the files in `src/pages`. `public/robots.txt` points to it.
+- `public/8c7f44e48d3e49b7905b759c218c70b3.txt` proves ownership to IndexNow (Bing, Yandex and others). It is public by design.
 - `public/og.png` (1200x630) is the picture shown when a link is shared.
 
 ## Analytics
