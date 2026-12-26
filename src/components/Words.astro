@@ -1,7 +1,0 @@
----
-// Each word sits in its own mask, so a line can rise into place word by word.
-interface Props { text: string; mark?: string }
-const { text, mark } = Astro.props;
-const words = text.split(' ');
----
-{words.map((w, i) => <Fragment><span class:list={['w', w === mark && 'w--mark']}><span style={`--i:${i}`}>{w}</span></span>{i < words.length - 1 && ' '}</Fragment>)}

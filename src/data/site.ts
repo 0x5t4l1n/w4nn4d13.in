@@ -60,5 +60,8 @@ export const TESTS = [
   { title: 'Routers and devices', text: 'Admin panels, login limits and the passwords they ship with.', proof: 'CP Plus, CVE-2026-19412', href: post('CVE-2026-19412') },
 ];
 
+// Products named in the published write-ups above.
+export const PRODUCTS = ['Bagisto', 'MkDocs', 'mistune', 'protobufjs-cli', 'uniget', 'CP Plus', 'Quantum Networks', 'parse-nested-form-data', 'IP Reputation Checker'];
+
 // CVE posts live on the blog, counted 25 December 2026. Update it when a new one goes up.
 export const CVE_COUNT = 18;

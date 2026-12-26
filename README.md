@@ -1,6 +1,6 @@
 # w4nn4d13.in
 
-Landing page and `/support` for w4nn4d13. Astro, GSAP, Lenis, no framework runtime.
+Landing page and `/support` for w4nn4d13. Astro, GSAP and three.js, no framework runtime.
 
 ```sh
 npm install
@@ -13,7 +13,9 @@ npm run build    # static files in dist/
 | File | Holds |
 |---|---|
 | `src/data/site.ts` | Emails, links, Clarity ID, and every project and CVE shown |
-| `src/scripts/stack.ts` | The pinned scroll animation |
+| `src/scripts/safe.ts` | The 3D safe: its parts, and its pose for every scroll state |
+| `src/scripts/home.ts` | Scroll animation on the home page, which drives the safe |
+| `src/scripts/motion.ts` | Entrances and links shared by every page |
 | `src/scripts/contact-form.ts` | Validation and `deliver()`, the one function that sends |
 | `DESIGN.md` | Design direction and the reason for each choice |
 

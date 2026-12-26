@@ -1,29 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-import Words from '../components/Words.astro';
 import Emails from '../components/Emails.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { SUPPORT, supportSchema } from '../data/seo';
 ---
 <Base {...SUPPORT} schema={supportSchema}>
-  <section class="support-head" aria-labelledby="support-title">
-    <h1 id="support-title"><Words text="Support and content removal" /></h1>
+  <section class="sheet support-head" aria-labelledby="support-title">
+    <h1 id="support-title" data-dial>Support and content removal</h1>
     <Emails />
   </section>
 
-  <section class="policy" aria-labelledby="policy-title">
+  <section class="sheet policy" aria-labelledby="policy-title">
     <div class="policy-intro">
-      <h2 id="policy-title">Content removal policy</h2>
+      <h2 id="policy-title" data-dial>Content removal policy</h2>
       <p>If something on w4nn4d13.in or 0d4y.dev should not be there, ask for it to be removed. You do not need a lawyer to write.</p>
-      <a class="button button--invert" href="#request">Request a removal</a>
+      <a class="button" href="#request">Request a removal</a>
     </div>
     <div class="policy-body">
       <h3>What you can ask to have removed</h3>
       <dl>
-        <div><dt>Copyrighted material</dt><dd>Text, images, code or files you own that were published without permission.</dd></div>
-        <div><dt>Personal information</dt><dd>Details that identify you or affect your privacy.</dd></div>
-        <div><dt>Unauthorized links</dt><dd>Links to material you own or control that should not be public.</dd></div>
-        <div><dt>Mistaken attribution</dt><dd>Work or statements credited to the wrong person or organization.</dd></div>
+        <div data-slide><dt>Copyrighted material</dt><dd>Text, images, code or files you own that were published without permission.</dd></div>
+        <div data-slide><dt>Personal information</dt><dd>Details that identify you or affect your privacy.</dd></div>
+        <div data-slide><dt>Unauthorized links</dt><dd>Links to material you own or control that should not be public.</dd></div>
+        <div data-slide><dt>Mistaken attribution</dt><dd>Work or statements credited to the wrong person or organization.</dd></div>
       </dl>
 
       <h3>What to include</h3>
@@ -40,9 +39,9 @@ import { SUPPORT, supportSchema } from '../data/seo';
     </div>
   </section>
 
-  <section class="contact" id="request" aria-labelledby="request-title">
-    <div class="contact-copy">
-      <h2 id="request-title">Send a request</h2>
+  <section class="sheet talk" id="request" aria-labelledby="request-title">
+    <div>
+      <h2 id="request-title" data-dial>Send a request</h2>
       <p>The subject is already set to Content Removal. Change it if you need help with something else.</p>
     </div>
     <ContactForm subject="Content Removal" />

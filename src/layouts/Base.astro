@@ -1,13 +1,14 @@
 ---
 import '../styles/global.css';
-import displayFont from '../fonts/archivo-expanded.woff2?url';
+import displayFont from '../fonts/dela-gothic-one.woff2?url';
 import Logo from '../components/Logo.astro';
 import Emails from '../components/Emails.astro';
+import Roll from '../components/Roll.astro';
 import { SITE } from '../data/site';
 interface Props { title: string; description: string; schema?: object; noindex?: boolean }
 const { title, description, schema, noindex = false } = Astro.props;
 const image = new URL('/og.png', Astro.site);
-const imageAlt = 'The w4nn4d13 logo and name, with the line: I find the vulnerabilities in software, and show how to close them.';
+const imageAlt = 'A red safe beside the w4nn4d13 logo and name, with the line: I find the vulnerabilities in software, and show how to close them.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = Astro.url.pathname === '/';
 ---
@@ -26,7 +27,7 @@ const home = Astro.url.pathname === '/';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="w4nn4d13 blog" href={SITE.feed} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#d9dddc" />
+    <meta name="theme-color" content="#101114" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -40,6 +41,8 @@ const home = Astro.url.pathname === '/';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@w4nn4d13" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {/* Marks that motion is wanted before the first paint, so the curtain never flashes on a still page. */}
+    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('moves');</script>
     {/* Microsoft Clarity. Skipped on localhost so previews are not recorded. */}
     <script is:inline define:vars={{ clarityId: SITE.clarityId }}>
       if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
@@ -53,32 +56,37 @@ const home = Astro.url.pathname === '/';
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="curtain" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
     <header class="top">
       <a class="top-mark" href="/" aria-label="w4nn4d13 home" aria-current={home ? 'page' : undefined}>
         <Logo />
       </a>
       <nav aria-label="Main">
-        <a href="/#work">Work</a>
-        <a href={SITE.blog}>Blog</a>
-        <a href="/support/" aria-current={Astro.url.pathname.startsWith('/support') ? 'page' : undefined}>Support</a>
+        <a href="/#work"><Roll text="Work" /></a>
+        <a href={SITE.blog}><Roll text="Blog" /></a>
+        <a href="/support/" aria-current={Astro.url.pathname.startsWith('/support') ? 'page' : undefined}><Roll text="Support" /></a>
       </nav>
+      <span class="meter" aria-hidden="true"></span>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="foot">
-      <div class="foot-mail">
-        <h2>Email</h2>
-        <Emails />
+      <div class="foot-grid">
+        <div>
+          <h2>Email</h2>
+          <Emails />
+        </div>
+        <div class="foot-side">
+          <a class="foot-link" href="/support/">Support &amp; Content Removal Policy</a>
+          <p>This site uses Microsoft Clarity to record how pages are used, such as clicks and scrolling. What you type into the form is masked. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</p>
+          <button class="motion" type="button" data-motion hidden></button>
+        </div>
       </div>
-      <div class="foot-side">
-        <a class="foot-link" href="/support/">Support &amp; Content Removal Policy</a>
-        <p>This site uses Microsoft Clarity to record how pages are used, such as clicks and scrolling. What you type into the form is masked. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</p>
-        <button class="foot-motion" type="button" hidden>Pause logo animation</button>
-      </div>
+      <p class="sign" aria-hidden="true">{[...SITE.name].map((c) => <span>{c}</span>)}</p>
     </footer>
     <script>
-      import '../scripts/smooth';
-      import '../scripts/reveal';
       import '../scripts/logo';
+      import { entrances } from '../scripts/motion';
+      entrances();
     </script>
   </body>
 </html>

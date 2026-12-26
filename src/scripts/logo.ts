@@ -1,19 +1,19 @@
-// The header logo slips every few seconds, so the footer has a button that stops it.
-// The choice is remembered, and the logo keeps still on later pages.
+// The header logo slips every few seconds and the safe on the home page never quite rests, so the
+// footer has a button that stops both. The choice is remembered on later pages.
 const KEY = 'logo-still';
-const logo = document.querySelector<HTMLElement>('.top-mark')!;
-const button = document.querySelector<HTMLButtonElement>('.foot-motion')!;
+const page = document.documentElement;
+const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-motion]')];
 
 const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 const show = (still: boolean) => {
-  logo.toggleAttribute('data-still', still);
-  button.textContent = still ? 'Play logo animation' : 'Pause logo animation';
+  page.toggleAttribute('data-still', still);
+  buttons.forEach((button) => { button.textContent = still ? 'Play motion' : 'Pause motion'; button.hidden = false; });
+  document.dispatchEvent(new CustomEvent('motion-still', { detail: still }));
 };
 
 show(read());
-button.hidden = false;
-button.addEventListener('click', () => {
-  const still = !logo.hasAttribute('data-still');
+buttons.forEach((button) => button.addEventListener('click', () => {
+  const still = !page.hasAttribute('data-still');
   show(still);
   try { localStorage.setItem(KEY, still ? '1' : '0'); } catch { /* Storage is blocked: this page only. */ }
-});
+}));

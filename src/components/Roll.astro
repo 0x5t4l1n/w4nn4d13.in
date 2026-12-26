@@ -1,0 +1,6 @@
+---
+// The label rolls over to a second copy of itself on hover.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<span class="roll" data-text={text}><span>{text}</span></span>
